@@ -18,7 +18,7 @@ const int PIN_N_3 = 3;
 const int PIN_P_3 = 2;
 
 // Some constants 
-const int delayMilli = 450;
+const int delayMilli = 5;
 
 
 void setup() {
