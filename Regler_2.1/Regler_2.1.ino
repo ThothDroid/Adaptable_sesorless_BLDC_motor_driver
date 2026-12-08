@@ -49,7 +49,7 @@ void setup() {
   reset();
 
   // For debugging
-  Serial.begin(9600);
+  Serial.begin(115200);
 
   // Set up comparator
   DIDR1 |= (1<<AIN0D);      // Disable digital inputs on AIN0 and AIN1 to save power
@@ -100,6 +100,10 @@ void loop() {
   // Measure state depending on the BackEMFs
   if(comparatorState != readComparator()){
     
+    Serial.print(micros());
+    Serial.print(" ComparatorState: ");
+    Serial.println(comparatorState);
+    
     // Debounce BEMF
     for(int i = 0; i < 10; i++){
       if(state==1||state==3||state==5){
@@ -107,14 +111,16 @@ void loop() {
       } else{
         if(readComparator()) i -= 1;
       }
+      Serial.print(micros());
+      Serial.print(" Comparator: ");
+      Serial.println(readComparator());
     }
     
-    Serial.println("Comparator triggered!");
     nextState();
     comparatorState = readComparator();
 
     // wait for 30 electrical degrees
-    delayMicroseconds(20000);
+    //delayMicroseconds(200000);
   }
 
   // Apply state
@@ -158,6 +164,8 @@ void loop() {
   }
 
   if(state != lastState){
+    Serial.print(micros());
+    Serial.print(" State: ");
     Serial.println(state);
     lastState = state;
   }
